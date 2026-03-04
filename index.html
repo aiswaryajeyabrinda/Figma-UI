@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gushwork</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sticky Header (Appears above navigation bar on scroll) -->
+    <header class="sticky-header" id="stickyHeader">
+        <div class="header-content">
+            <div class="header-left">
+                <span class="header-logo">GUSHWORK</span>
+            </div>
+           
+        </div>
+    </header>
+
+    <!-- Main Three-Panel Container -->
+    <div class="app-container">
+        <!-- LEFT PANEL - LAYERS  -->
+        <aside class="left-panel">
+            <div class="panel-header">
+                <h2>Gushwork Assignment</h2>
+            </div>
+            
+            <div class="layers-list">
+                <!-- Pages Section -->
+                <div class="layer-section collapsed">
+                    <div class="section-title">
+                        <span class="toggle-icon">▶</span>
+                        <span class="section-name">Pages</span>
+                    </div>
+                    <div class="layer-content" style="display: none;">
+                        <div class="layer-item" data-layer="assignment">
+                            <span class="layer-name">Assignment</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Layers Section  -->
+                <div class="layer-section expanded">
+                    <div class="section-title">
+                        <span class="toggle-icon">▼</span>
+                        <span class="section-name">Layers</span>
+                    </div>
+                    <div class="layer-content">
+                        <div class="layer-item" data-layer="text" data-width="180" data-height="60" data-color="#4ECDC4">
+                            <span class="layer-name">Handed-off</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CENTER PANEL  -->
+        <main class="center-panel">
+            <!-- Canvas Area with Grid Background -->
+            <div class="canvas-wrapper">
+                <div class="canvas-area" id="canvasArea">
+                    <!-- MAIN CONTAINER RECTANGLE (Outer box that holds images) -->
+                    <div class="design-element main-container" id="element-main-container" data-layer="main-container" style="left: 200px; top: 100px;">
+                        <div class="element-preview main-container-preview zoom-trigger" data-zoom="main-container">
+                            <!-- Grid inside the container for images -->
+                            <div class="image-grid">
+                                <!-- Image 1 -->
+                                <div class="grid-item" id="inner-image1" data-layer="image">
+                                    <div class="grid-item-content image-placeholder-small">
+                                        <!-- <span></span> -->
+                                    </div>
+                                </div>
+                                <!-- Image 2 - Second image placeholder -->
+                                <div class="grid-item" id="inner-image2" data-layer="image2">
+                                    <div class="grid-item-content image-placeholder-small" style="background-color: #4ECDC4;">
+                                        <!-- <span></span> -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+            <!-- Ask to Edit Button -->
+             
+            <div class="ask-to-edit">
+                <button class="edit-btn">Ask to edit</button>
+            </div> 
+        </main>
+
+        <!-- RIGHT PANEL - PROPERTIES (Shows dimensions, colors, etc.) -->
+        <aside class="right-panel">
+            <!-- Panel Tabs -->
+            <div class="panel-tabs">
+                <button class="tab" data-tab="comments">Comments</button>
+                <button class="tab active" data-tab="properties">Properties</button>
+                
+            </div>
+
+            <!-- Properties Content - Updates based on selected layer -->
+            <div class="properties-content" id="propertiesContent">
+                <!-- Selected Element Info -->
+                <div class="selected-element">
+                    <span class="element-badge" id="selectedElementName">Rectangle</span>
+                </div>
+
+                <!-- Zoom Level (Matches Figma's zoom slider) -->
+                <div class="zoom-level">
+                    <span id="zoomValue">100%</span>
+                    <div class="zoom-slider">
+                        <input type="range" id="zoomSlider" min="10" max="400" value="100">
+                    </div>
+                </div>
+
+                <!-- Layout Properties  -->
+                <div class="properties-section">
+                    <h3>Layout</h3>
+                    <div class="property-row">
+                        <div class="property-label">Width</div>
+                        <div class="property-value" id="propWidth">73px</div>
+                    </div>
+                    <div class="property-row">
+                        <div class="property-label">Height</div>
+                        <div class="property-value" id="propHeight">71px</div>
+                    </div>
+                    <div class="property-row">
+                        <div class="property-label">X Position</div>
+                        <div class="property-value" id="propX">150px</div>
+                    </div>
+                    <div class="property-row">
+                        <div class="property-label">Y Position</div>
+                        <div class="property-value" id="propY">120px</div>
+                    </div>
+                    <div class="property-row">
+                        <div class="property-label">Rotation</div>
+                        <div class="property-value">0°</div>
+                    </div>
+                </div>
+
+                <!-- Colors Section -->
+                <div class="properties-section">
+                    <h3>Colors</h3>
+                    <div class="color-row">
+                        <div class="color-preview" id="colorPreview" style="background-color: #298FCE;"></div>
+                        <div class="color-details">
+                            <span class="color-label">Fill</span>
+                            <span class="color-value" id="colorValue">#298FCE</span>
+                        </div>
+                        
+                    </div>
+                    <div class="color-opacity">
+                        <span>Opacity</span>
+                        <span>100%</span>
+                    </div>
+                </div>
+
+                <!-- Export Section -->
+                <div class="export-section">
+                    <button class="export-btn" id="exportBtn">Export</button>
+                    <div class="export-options">
+                        <span>PNG</span>
+                        <span>▼</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Zoom Preview Modal (Appears when hovering over design elements) -->
+    <div class="zoom-preview" id="zoomPreview">
+        <div class="zoom-preview-content" id="zoomPreviewContent"></div>
+        <div class="zoom-label">200% Zoom</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
